@@ -2,30 +2,35 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { auth, googleProvider } from "../firebase";
 import { signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { toast } from "react-toastify";
 
 const Login = ({ setUser }) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [pass, setPass] = useState("");
 
+  // login with email/password
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      setUser(userCredential.user);
+      const userCred = await signInWithEmailAndPassword(auth, email, pass);
+      setUser(userCred.user);
+      toast.success("Logged in!");
       navigate("/");
-    } catch (error) {
-      alert(error.message);
+    } catch (err) {
+      toast.error("Login failed: " + err.message);
     }
   };
 
-  const handleGoogleLogin = async () => {
+  // login with Google
+  const handleGoogle = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       setUser(result.user);
+      toast.success("Google login success!");
       navigate("/");
-    } catch (error) {
-      alert(error.message);
+    } catch (err) {
+      toast.error("Google login failed: " + err.message);
     }
   };
 
@@ -35,10 +40,11 @@ const Login = ({ setUser }) => {
         onSubmit={handleLogin}
         className="bg-gray-900/90 backdrop-blur-md p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-700"
       >
-        <h1 className="text-3xl font-extrabold text-yellow-400 mb-6 text-center drop-shadow-lg">
+        <h1 className="text-3xl font-bold text-yellow-400 mb-6 text-center drop-shadow-lg">
           Login
         </h1>
 
+        {/* email input */}
         <input
           type="email"
           placeholder="Email"
@@ -48,15 +54,17 @@ const Login = ({ setUser }) => {
           required
         />
 
+        {/* password input */}
         <input
           type="password"
           placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          value={pass}
+          onChange={(e) => setPass(e.target.value)}
           className="px-4 py-3 mb-4 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition w-full"
           required
         />
 
+        {/* login button */}
         <button
           type="submit"
           className="w-full py-3 mb-3 rounded-lg bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-semibold hover:from-yellow-500 hover:to-yellow-600 transition shadow-md"
@@ -64,20 +72,21 @@ const Login = ({ setUser }) => {
           Login
         </button>
 
+        {/* Google login */}
         <button
           type="button"
-          onClick={handleGoogleLogin}
+          onClick={handleGoogle}
           className="w-full py-3 mb-3 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 flex items-center justify-center gap-2 hover:bg-gray-700 transition shadow-md"
         >
           <img
-            src="https://i.ibb.co.com/03R3CPd/CITYPNG-COM-Google-Logo-Icon-Gsuite-HD-3000x3000.png"
+            src="https://i.ibb.co/03R3CPd/CITYPNG-COM-Google-Logo-Icon-Gsuite-HD-3000x3000.png"
             className="w-5 h-5"
             alt="Google Logo"
           />
           Login with Google
         </button>
 
-        {/* Forget Password & Register Links */}
+        {/* links */}
         <div className="flex justify-between items-center mt-3 text-sm">
           <Link
             to={`/forget-password?email=${encodeURIComponent(email)}`}

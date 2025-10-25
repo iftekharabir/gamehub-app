@@ -11,12 +11,11 @@ const GameDetails = ({ user }) => {
   if (!user) return <Navigate to="/login" />;
 
   const game = gamesData.find((g) => g.id === id);
-
   if (!game) return <div>Game not found</div>;
 
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-black via-gray-900 to-gray-800 text-white overflow-hidden">
-      {/* Floating Neon Particles */}
+      {/* background particles */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute w-64 h-64 bg-yellow-400/20 rounded-full blur-3xl animate-pulse top-[-50px] left-[-50px]"></div>
         <div className="absolute w-80 h-80 bg-purple-500/15 rounded-full blur-3xl animate-pulse bottom-[-80px] right-[-80px]"></div>
@@ -24,7 +23,7 @@ const GameDetails = ({ user }) => {
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-center py-12 px-6">
-        {/* Title */}
+        {/* title */}
         <motion.h1
           className="text-5xl md:text-6xl font-extrabold text-yellow-400 drop-shadow-[0_0_40px_rgba(250,204,21,0.9)] text-center mb-10"
           initial={{ opacity: 0, y: -50 }}
@@ -34,14 +33,14 @@ const GameDetails = ({ user }) => {
           {game.title}
         </motion.h1>
 
-        {/* Main Card */}
+        {/* main card */}
         <motion.div
           className="flex flex-col md:flex-row items-center gap-12 bg-gray-900/50 backdrop-blur-lg rounded-3xl shadow-2xl border border-gray-700 p-6 md:p-10 max-w-6xl w-full"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          {/* Cover Image */}
+          {/* cover image */}
           <motion.img
             src={game.coverPhoto}
             alt={game.title}
@@ -49,7 +48,7 @@ const GameDetails = ({ user }) => {
             whileHover={{ scale: 1.05 }}
           />
 
-          {/* Info Panel */}
+          {/* info */}
           <motion.div
             className="flex-1 flex flex-col gap-6"
             initial={{ opacity: 0 }}
@@ -58,7 +57,7 @@ const GameDetails = ({ user }) => {
           >
             <p className="text-gray-200 text-lg">{game.description}</p>
 
-            {/* Neon Badges */}
+            {/* badges */}
             <div className="flex flex-wrap gap-3">
               <span className="flex items-center gap-1 px-3 py-1 bg-yellow-400/20 text-yellow-400 rounded-full font-semibold text-sm shadow-[0_0_15px_rgba(250,204,21,0.6)]">
                 <FontAwesomeIcon icon={faStar} /> {game.ratings}
@@ -71,7 +70,7 @@ const GameDetails = ({ user }) => {
               </span>
             </div>
 
-            {/* Download Button */}
+            {/* download button */}
             <motion.a
               href={game.downloadLink}
               target="_blank"
@@ -85,7 +84,7 @@ const GameDetails = ({ user }) => {
           </motion.div>
         </motion.div>
 
-        {/* Divider */}
+        {/* divider */}
         <hr className="border-t-[1px] border-gray-700 mt-12 mb-6 w-full max-w-4xl mx-auto opacity-30" />
       </div>
     </div>

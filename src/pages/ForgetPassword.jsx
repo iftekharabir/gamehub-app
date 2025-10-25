@@ -4,32 +4,32 @@ import { auth } from "../firebase";
 import { sendPasswordResetEmail } from "firebase/auth";
 
 const ForgetPassword = () => {
-  const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  const initialEmail = queryParams.get("email") || "";
+  const params = new URLSearchParams(useLocation().search);
+  const [email, setEmail] = useState(params.get("email") || "");
+  const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
 
-  const [email, setEmail] = useState(initialEmail);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-
-  const handleReset = async () => {
+  // send reset email
+  const resetPassword = async () => {
     try {
       await sendPasswordResetEmail(auth, email);
-      setMessage("Password reset email sent! Check your inbox.");
-      setError("");
-    } catch (err) {
-      setError(err.message);
-      setMessage("");
+      setMsg("Password reset email sent! Check Gmail.");
+      setErr("");
+      window.open("https://mail.google.com/mail/u/0/#inbox", "_blank");
+    } catch (e) {
+      setErr(e.message);
+      setMsg("");
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-700 px-4">
       <div className="bg-gray-900/90 backdrop-blur-md p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-700">
-        <h1 className="text-3xl font-extrabold text-yellow-400 mb-6 text-center drop-shadow-lg">
+        <h1 className="text-3xl font-bold text-yellow-400 mb-6 text-center drop-shadow">
           Reset Password
         </h1>
 
+        {/* email input */}
         <input
           type="email"
           value={email}
@@ -39,15 +39,17 @@ const ForgetPassword = () => {
           required
         />
 
+        {/* reset button */}
         <button
-          onClick={handleReset}
+          onClick={resetPassword}
           className="w-full py-3 rounded-lg bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-semibold hover:from-yellow-500 hover:to-yellow-600 transition shadow-md"
         >
           Reset Password
         </button>
 
-        {message && <p className="mt-4 text-green-400">{message}</p>}
-        {error && <p className="mt-4 text-red-400">{error}</p>}
+        {/* messages */}
+        {msg && <p className="mt-4 text-green-400">{msg}</p>}
+        {err && <p className="mt-4 text-red-400">{err}</p>}
       </div>
     </div>
   );

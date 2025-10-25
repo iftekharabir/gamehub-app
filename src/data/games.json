@@ -12,7 +12,7 @@
   {
     "id": "2",
     "title": "Among Us",
-    "coverPhoto": "https://example.com/images/amongus.png",
+    "coverPhoto": "https://i.ibb.co.com/gLDmc7cx/among-us-button-fin-1608054673652.jpg",
     "category": "Strategy",
     "ratings": "4.2",
     "developer": "InnerSloth",
@@ -42,7 +42,7 @@
   {
     "id": "5",
     "title": "Clash of Clans",
-    "coverPhoto": "https://example.com/images/coc.png",
+    "coverPhoto": "https://i.ibb.co.com/W4NKGsxh/1-6-Uxl-CSE3h-YFH6l-SIHhay-SA.jpg",
     "category": "Strategy",
     "ratings": "4.4",
     "developer": "Supercell",
@@ -62,7 +62,7 @@
   {
     "id": "7",
     "title": "Fortnite",
-    "coverPhoto": "https://example.com/images/fortnite.png",
+    "coverPhoto": "https://i.ibb.co.com/7dVX7p0j/g7i7wawo-Ztsy684c-Sn-Gyc-A-1920-80.jpg",
     "category": "Battle Royale",
     "ratings": "4.3",
     "developer": "Epic Games",
@@ -72,7 +72,7 @@
   {
     "id": "8",
     "title": "League of Legends: Wild Rift",
-    "coverPhoto": "https://example.com/images/wildrift.png",
+    "coverPhoto": "https://i.ibb.co.com/d0DJ6D0y/diferencias-wild-rift-league-of-legends.jpg",
     "category": "MOBA",
     "ratings": "4.5",
     "developer": "Riot Games",
@@ -82,7 +82,7 @@
   {
     "id": "9",
     "title": "Roblox",
-    "coverPhoto": "https://example.com/images/roblox.png",
+    "coverPhoto": "https://i.ibb.co.com/35LgnHCt/8142-n1f-AL-AC-UF894-1000-QL80.jpg",
     "category": "Sandbox",
     "ratings": "4.4",
     "developer": "Roblox Corporation",
@@ -92,7 +92,7 @@
   {
     "id": "10",
     "title": "Candy Crush Saga",
-    "coverPhoto": "https://example.com/images/candycrush.png",
+    "coverPhoto": "https://i.ibb.co.com/BHyV846t/unnamed.png",
     "category": "Puzzle",
     "ratings": "4.2",
     "developer": "King",
@@ -102,7 +102,7 @@
   {
     "id": "11",
     "title": "Hearthstone",
-    "coverPhoto": "https://example.com/images/hearthstone.png",
+    "coverPhoto": "https://i.ibb.co.com/tPchYMsm/hearthstonehow.webp",
     "category": "Card Game",
     "ratings": "4.5",
     "developer": "Blizzard Entertainment",
